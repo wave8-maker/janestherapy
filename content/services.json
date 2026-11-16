@@ -1,22 +1,22 @@
 {
   "items": [
     {
-      "name": "Sculpting Facial Myofascial Release",
+      "name": "Signature Facial Sculpting & Myofascial Release",
       "badge": "Signature 👍",
-      "description": "A one-hour, hands-only facial sculpting session that releases tension in the small muscles and fascia of the face, jaw, and scalp. Inspired by anti-aging techniques Jane studied in China, it helps the face look lifted, firmer, and brighter—naturally, with no needles or machines. Perfect before weddings, events, or whenever you want to look and feel refreshed.",
-      "tagline": "Release. Lift. Sculpt.",
+      "description": "Experience a specialized, hands-on facial sculpting treatment designed to release tension, improve tissue mobility, and restore a more refreshed, relaxed appearance. Working with the delicate muscles and connective tissues of the face, jaw, neck, and scalp, Jane's unique myofascial techniques—inspired by facial rejuvenation methods she studied in China—help enhance your face's natural contours with no needles, machines, or invasive procedures. Perfect before special occasions or as part of your regular self-care routine.",
+      "tagline": "Reveal Your Natural Beauty. Restore Your Facial Harmony.",
       "story": [
-        "This signature treatment is a focused hour of facial sculpting by hand. Inspired by techniques I studied from anti-aging experts in China, it works on the small muscles and myofascial layers of the face, jaw, eyes, and scalp.",
-        "Everyday stress, jaw clenching, and screen time leave the face holding more tension than most people realize. As that tension releases layer by layer, the face softens and lifts, contours look more defined, and circulation brings a natural, healthy glow.",
-        "Unlike a traditional facial, this session is all precise hands-on work—no needles, no machines, nothing invasive. Many clients notice a visibly lifted, brighter look after just one session.",
-        "Whether you're preparing for a special event or simply want to care for your face in a deeper way, this is a relaxing, natural way to look and feel your best."
+        "Experience a specialized, hands-on facial sculpting treatment designed to release tension, improve tissue mobility, and restore a more refreshed, relaxed appearance.",
+        "Using Jane's unique approach to facial myofascial techniques, this treatment works with the delicate muscles and connective tissues of the face, jaw, neck, and scalp. Through precise, mindful touch and specialized manual techniques, it helps ease facial tension, support natural tissue movement, and enhance your face's natural contours.",
+        "Inspired by advanced facial rejuvenation techniques Jane studied in China and refined through her own hands-on experience, this treatment offers a natural approach to facial care — with no needles, machines, or invasive procedures.",
+        "Whether you're looking to refresh your appearance, release accumulated facial tension, or simply give yourself a moment of deep relaxation, this signature experience is designed to help you look refreshed and feel renewed.",
+        "Natural. Personalized. Entirely Hands-On.",
+        "Perfect before special occasions or as part of your regular self-care routine."
       ],
       "pricing": [
         { "duration": "60 minutes", "price": "$200" }
       ],
-      "details": [
-        "60 min: face, jaw, eye & scalp myofascial release with sculpting and lifting techniques"
-      ]
+      "details": []
     },
     {
       "name": "Swedish Massage",
