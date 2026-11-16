@@ -11,6 +11,12 @@ const nextConfig: NextConfig = {
     return [
       // The page moved when its hours section graduated to /availability.
       { source: "/location", destination: "/contact", permanent: true },
+      // The signature service was renamed twice; keep the old links working.
+      ...["glow-from-head-to-toe", "sculpting-facial-myofascial-release"].map((slug) => ({
+        source: `/services/${slug}`,
+        destination: "/services/signature-facial-sculpting-myofascial-release",
+        permanent: true,
+      })),
     ];
   },
 };

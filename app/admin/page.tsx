@@ -9,7 +9,7 @@ import { AdminLangProvider, useAdminLang } from "./i18n";
 
 // ── types ────────────────────────────────────────────────────────────────────
 interface Pricing { duration: string; price: string }
-interface Service { name: string; badge: string; description: string; pricing: Pricing[]; details: string[] }
+interface Service { name: string; badge: string; description: string; tagline?: string; story?: string[]; pricing: Pricing[]; details: string[] }
 interface Addon   { name: string; description: string; pricing: Pricing[] }
 interface Hour    { day: string; time: string }
 interface Post    { slug: string; title: string; date: string; excerpt: string; content: string }
@@ -229,7 +229,17 @@ function ServicesTab() {
   async function save() {
     setSaving(true); setSaved(false); setError("");
     try {
-      await ghSave("services.json", JSON.stringify({ items: services }, null, 2));
+      // The story box keeps blank paragraphs while Jane types; drop them, and
+      // the optional fields entirely when empty, so the page falls back cleanly.
+      const items = services.map(({ tagline, story, ...rest }) => {
+        const paragraphs = (story ?? []).map(p => p.trim()).filter(Boolean);
+        return {
+          ...rest,
+          ...(tagline?.trim() ? { tagline: tagline.trim() } : {}),
+          ...(paragraphs.length ? { story: paragraphs } : {}),
+        };
+      });
+      await ghSave("services.json", JSON.stringify({ items }, null, 2));
       setSaved(true);
       setTimeout(() => setSaved(false), 5000);
     } catch (e) {
@@ -308,6 +318,11 @@ function ServicesTab() {
                 <Field label={t("services.badge")} value={svc.badge} onChange={v => update(i, { badge: v })} placeholder={t("services.badgePlaceholder")} />
               </div>
               <TextArea label={t("common.description")} value={svc.description} onChange={v => update(i, { description: v })} />
+              <Field label={t("services.tagline")} value={svc.tagline ?? ""} onChange={v => update(i, { tagline: v })} placeholder={t("services.taglinePlaceholder")} />
+              {/* One box for the detail-page text; a blank line starts a new paragraph.
+                  Splitting on exactly "\n\n" round-trips what Jane typed. */}
+              <TextArea label={t("services.story")} rows={10} value={(svc.story ?? []).join("\n\n")}
+                onChange={v => update(i, { story: v ? v.split("\n\n") : [] })} placeholder={t("services.storyPlaceholder")} />
               <div>
                 <label className="block text-sm font-medium text-bark mb-2">{t("common.pricing")}</label>
                 {svc.pricing.map((p, pi) => (
