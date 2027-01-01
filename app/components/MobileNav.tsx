@@ -20,8 +20,10 @@ export default function MobileNav() {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="sm:hidden p-2 rounded-md text-bark hover:bg-brand-light transition-colors"
+        className="lg:hidden p-2 rounded-md text-bark hover:bg-brand-light transition-colors"
         aria-label="Toggle menu"
+        aria-expanded={open}
+        aria-controls="mobile-navigation"
       >
         {open ? (
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -36,8 +38,8 @@ export default function MobileNav() {
 
       {/* Dropdown — mobile only */}
       {open && (
-        <div className="sm:hidden absolute top-full left-0 right-0 bg-white border-b border-brand-light shadow-md z-40">
-          <nav className="flex flex-col px-6 py-3 gap-1">
+        <div className="lg:hidden absolute top-full left-0 right-0 bg-white border-b border-brand-light shadow-md z-40">
+          <nav id="mobile-navigation" className="flex flex-col px-6 py-3 gap-1">
             {navLinks.map((link) => (
               <Link
                 key={link.href}

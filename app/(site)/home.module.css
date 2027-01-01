@@ -1,0 +1,122 @@
+.home {
+  --color-brand: #687658;
+  --color-brand-dark: #40513c;
+  --color-brand-light: #e9ecdf;
+  --color-bark: #35432f;
+  --color-bark-light: #626457;
+  --color-sage: #526749;
+  --color-sage-dark: #3e5138;
+  --gold: #bba171;
+  background: #f8f5ee;
+  color: #35432f;
+}
+.banner {
+  background: #526749;
+  color: #fff;
+  padding: 13px 20px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .21em;
+  font-size: 11px;
+  font-weight: 600;
+}
+.hero { max-width: 1280px; margin: auto; display: grid; grid-template-columns: 48% 52%; min-height: 630px; }
+.heroCopy { padding: 76px 32px 72px; align-self: center; }
+.eyebrow { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; }
+.yearLabel { display: flex; align-items: center; gap: 16px; margin: 38px 0 24px; max-width: 340px; color: #927344; }
+.yearLabel::before, .yearLabel::after { content: ""; height: 1px; background: var(--gold); flex: 1; }
+.yearLabel span { border: 1px solid var(--gold); padding: 2px 13px; font-size: 20px; letter-spacing: .17em; }
+.title { font-size: clamp(48px, 5.8vw, 76px); font-weight: 400; line-height: 1.06; letter-spacing: -.045em; margin: 28px 0; }
+.title span { display: block; }
+.heroDescription { color: #55594e; max-width: 390px; font-size: 18px; line-height: 1.7; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 34px; font-size: 14px; }
+.actions :global(.btn) { padding: 15px 25px; box-shadow: none; }
+.textLink { display: inline-flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid #8b957c; font-weight: 600; }
+.heroImage { position: relative; overflow: hidden; border-top-left-radius: 220px; min-height: 630px; }
+.photo { object-fit: cover; object-position: center 62%; }
+.imageYear { position: absolute; top: 24%; right: 10%; font-family: var(--font-display); font-size: clamp(90px, 11vw, 148px); font-style: italic; line-height: 1; letter-spacing: -.05em; color: #fff9e9; opacity: .8; }
+.trustStrip { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 22px; max-width: 1216px; margin: 0 auto; padding: 20px; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); font-size: 14px; letter-spacing: .035em; }
+.trustStrip span + span::before { content: "/"; color: #927344; margin-right: 22px; }
+.modes { max-width: 1280px; margin: auto; padding: 58px 32px 40px; }
+.sectionTitle { display: flex; gap: 26px; align-items: center; justify-content: center; font-size: clamp(28px, 3.3vw, 42px); font-weight: 400; text-align: center; margin-bottom: 32px; line-height: 1.2; }
+.sectionTitle::before, .sectionTitle::after { content: ""; background: var(--gold); height: 1px; flex: 1; max-width: 80px; }
+.modeGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.modeCard { border: 1px solid #c7b58d; border-radius: 16px; padding: 28px 24px; display: flex; flex-direction: column; }
+.modeHeading { display: flex; align-items: center; gap: 15px; margin-bottom: 17px; }
+.modeHeading svg { width: 42px; height: 42px; flex: 0 0 42px; color: #526749; }
+.modeHeading h3 { font-size: 25px; font-weight: 400; }
+.modeCard > p { font-size: 14px; color: #626457; line-height: 1.75; }
+.modeDetails { margin: 18px 0; font-size: 12px; color: #626457; line-height: 1.7; }
+.modeDetails summary { cursor: pointer; color: #40513c; text-underline-offset: 4px; }
+.modeDetails summary:hover { text-decoration: underline; }
+.modeDetails p { margin-top: 10px; }
+.modeLink { padding-top: 6px; margin-top: auto; font-size: 13px; font-weight: 600; text-underline-offset: 5px; }
+.modeLink:hover { text-decoration: underline; }
+.gift { position: relative; overflow: hidden; isolation: isolate; max-width: 1216px; margin: 0 auto 24px; border-radius: 22px; background: radial-gradient(ellipse at 50% 50%, #f0f1df, #dce2cc); padding: 42px 24px; text-align: center; }
+.giftCopy { position: relative; z-index: 1; }
+.gift h2 { font-size: clamp(36px, 4.5vw, 54px); line-height: 1.2; font-weight: 400; }
+.gift p { color: #626457; margin: 14px 0 22px; }
+.gift :global(.btn) { box-shadow: none; font-size: 14px; }
+.giftLeaf { position: absolute; left: -8px; bottom: -30px; width: 190px; color: #7f8b61; opacity: .45; transform: rotate(12deg); z-index: -1; }
+.gift::after { content: ""; position: absolute; inset: 0; z-index: -2; opacity: .14; background: url('/botanical-spa.webp') right 20% / 440px auto no-repeat; mask-image: linear-gradient(to right, transparent 60%, black); }
+.announcement { max-width: 1040px; margin: 28px auto 0; padding: 0 24px; font-size: 13px; text-align: center; line-height: 1.8; color: #626457; }
+.intro { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; max-width: 1216px; margin: auto; padding: 80px 32px; }
+.intro h2 { font-size: 34px; line-height: 1.2; margin: 18px 0; font-weight: 400; }
+.intro p:not(.eyebrow) { font-size: 15px; color: #626457; line-height: 1.8; }
+.conditions { border-left: 1px solid #c7b58d; padding-left: 36px; }
+.conditions h3 { font-size: 23px; margin-bottom: 15px; }
+.conditions ul { columns: 2; column-gap: 25px; font-size: 13px; line-height: 1.7; color: #626457; }
+.conditions li { break-inside: avoid; padding: 0 0 9px 13px; position: relative; }
+.conditions li::before { content: "·"; position: absolute; left: 0; color: #526749; }
+.home :global(.card-soft) { box-shadow: none; background: #fdfbf7; }
+.home a:focus-visible, .home summary:focus-visible { outline: 2px solid #526749; outline-offset: 5px; }
+@media (max-width: 1023px) {
+  .heroCopy { padding: 48px 24px; }
+  .hero, .heroImage { min-height: 570px; }
+  .actions { gap: 16px; }
+  .modeHeading { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .modeHeading h3 { font-size: 23px; }
+  .modeCard { padding: 23px 20px; }
+  .gift { margin-inline: 24px; }
+  .intro { gap: 36px; }
+  .conditions ul { columns: 1; }
+}
+@media (max-width: 767px) {
+  .banner { font-size: 10px; letter-spacing: .13em; padding: 12px 16px; }
+  .hero { display: flex; flex-direction: column; min-height: auto; }
+  .heroCopy { align-self: stretch; padding: 44px 24px 38px; }
+  .eyebrow { font-size: 10px; letter-spacing: .16em; }
+  .yearLabel { margin: 26px 0 20px; max-width: 270px; }
+  .yearLabel span { font-size: 16px; }
+  .title { font-size: clamp(43px, 10.5vw, 64px); margin: 22px 0; }
+  .heroDescription { font-size: 16px; max-width: 430px; }
+  .actions { margin-top: 26px; gap: 18px; font-size: 13px; }
+  .actions :global(.btn) { padding: 13px 19px; }
+  .heroImage { min-height: 0; height: 390px; margin-left: 24px; border-top-left-radius: 140px; }
+  .photo { object-position: center 68%; }
+  .imageYear { font-size: 100px; top: 17%; right: 12%; }
+  .trustStrip { margin: 0 24px; padding: 19px 0; gap: 8px 14px; font-size: 11px; }
+  .trustStrip span + span::before { display: none; }
+  .trustStrip span:last-child { flex-basis: 100%; text-align: center; }
+  .modes { padding: 42px 24px 28px; }
+  .sectionTitle { font-size: 30px; margin-bottom: 26px; }
+  .sectionTitle::before, .sectionTitle::after { display: none; }
+  .modeGrid { grid-template-columns: 1fr; gap: 16px; }
+  .modeHeading { flex-direction: row; align-items: center; gap: 16px; }
+  .modeCard { padding: 24px; }
+  .gift { margin: 0 24px 20px; padding: 34px 24px; }
+  .gift p { font-size: 14px; }
+  .giftLeaf { width: 130px; opacity: .2; }
+  .intro { grid-template-columns: 1fr; padding: 52px 24px; gap: 30px; }
+  .intro h2 { font-size: 30px; }
+  .conditions { padding-left: 22px; }
+  .conditions ul { columns: 2; font-size: 12px; }
+}
+
+/* Keep the shared footer botanical on this homepage only. */
+:global(body):has(.home) :global(.site-footer) { background: #f8f5ee; color: #35432f; margin-top: 0; border-top: 1px solid #c7b58d; }
+:global(body):has(.home) :global(.site-footer) > :global(.absolute) { display: none; }
+:global(body):has(.home) :global(.site-footer) p,
+:global(body):has(.home) :global(.site-footer) a { color: #626457; }
+:global(body):has(.home) :global(.site-footer) a:hover { color: #35432f; }
+:global(body):has(.home) :global(.site-footer) :global(.border-t) { border-color: #c7b58d; }

@@ -538,7 +538,7 @@ export default function InvoiceTab() {
                   <td className="mv">
                     <div className="mv-wrap">
                       <input value={inv.invoiceNo} onChange={e => patch({ invoiceNo: e.target.value })}
-                        placeholder="TRIO-2026-0615" aria-label={t("invoice.invoiceNo")} />
+                        placeholder="TRIO-YYYY-MMDD" aria-label={t("invoice.invoiceNo")} />
                       <button type="button" className="inv-mini" onClick={autoInvoiceNo}>{t("invoice.auto")}</button>
                     </div>
                   </td>
