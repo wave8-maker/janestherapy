@@ -30,7 +30,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <JsonLd data={await localBusinessJsonLd()} />
 
       <header className="bg-cream/85 backdrop-blur-md border-b border-brand-light sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3 group">
             <Image
               src="/logo.png"
@@ -48,7 +48,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
               </span>
             </div>
           </Link>
-          <nav className="hidden sm:flex gap-8 text-sm text-bark-light">
+          <nav className="hidden lg:flex gap-6 text-sm text-bark-light">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -76,7 +76,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
 
       <main className="flex-1">{children}</main>
 
-      <footer className="relative bg-bark text-white mt-24 overflow-hidden">
+      <footer className="site-footer relative bg-bark text-white mt-24 overflow-hidden">
         <div className="absolute inset-0 bg-warm-glow opacity-[0.18]" />
         <div className="relative max-w-6xl mx-auto px-6 pt-16 pb-10">
           <div className="grid sm:grid-cols-3 gap-10 text-sm">

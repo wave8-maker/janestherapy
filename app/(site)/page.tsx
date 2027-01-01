@@ -1,8 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getSiteConfig, getServices, getAddons, getReviews, slugify } from "@/app/lib/content";
+import { getSiteConfig, getServices, getAddons, getReviews, getServiceModes, slugify } from "@/app/lib/content";
 import AddonsSection from "@/app/components/AddonsSection";
-import ServiceModes from "@/app/components/ServiceModes";
+import { getHomeCampaign } from "@/app/lib/home-campaign";
+import styles from "./home.module.css";
+
+export const revalidate = 3600;
 import ReviewsSection from "@/app/components/ReviewsSection";
 
 const BOOKING_URL =
@@ -41,104 +44,98 @@ export default async function HomePage() {
   const services = await getServices();
   const addons = await getAddons();
   const reviews = getReviews();
+  const { modes, bookingUrl } = getServiceModes();
+  const campaign = getHomeCampaign();
 
   return (
-    <>
-      {announcement && (
-        <div className="bg-brand text-white text-center text-sm py-2.5 px-4">
-          <strong className="font-medium tracking-wide">{announcement}</strong>
-        </div>
-      )}
-
-      {/* Hero */}
-      <section className="relative min-h-[80vh] flex items-center overflow-hidden">
-        <Image
-          src="/hero-banner.webp"
-          alt="Calm massage therapy studio at Jane's Therapy in San Jose"
-          fill
-          className="object-cover"
-          priority
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(105deg, rgba(38,27,20,0.86) 0%, rgba(44,32,24,0.55) 45%, rgba(110,82,60,0.25) 100%)",
-          }}
-        />
-        <div className="relative z-10 max-w-6xl mx-auto w-full px-6 py-20 grid lg:grid-cols-[1.15fr_0.85fr] gap-12 items-center">
-          {/* Headline */}
-          <div className="text-white max-w-xl">
-            <p className="eyebrow text-brand-light reveal reveal-1">
-              Massage Therapy · San Jose, CA
-            </p>
-            <h1 className="reveal reveal-2 font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.05] mt-5">
-              Medical massage in San Jose, made personal.
-            </h1>
-            <p className="reveal reveal-3 mt-6 text-white/85 text-lg leading-relaxed max-w-md">
-              Deep tissue, Swedish, lymphatic drainage, and Traditional Chinese
-              Medicine bodywork — one-on-one with Jane Zhang, CMT, in her San
-              Jose studio or at your door.
-            </p>
-            <div className="reveal reveal-4 mt-9 flex flex-col sm:flex-row gap-4">
-              <Link href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                Book an Appointment
-              </Link>
-              <Link
-                href="/services"
-                className="btn border border-white/40 text-white hover:bg-white/10"
-              >
-                View Services
-              </Link>
-            </div>
-          </div>
-
-          {/* Conditions card */}
-          <div className="reveal reveal-5 card-soft bg-white/10 backdrop-blur-md border-white/20 p-7 text-white">
-            <p className="eyebrow text-brand-light">Here to help with</p>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {conditions.map((c) => (
-                <li key={c} className="flex items-start gap-3">
-                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-brand-light shrink-0" />
-                  <span className="text-white/90">{c}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* Intro */}
-      <section className="bg-warm-glow">
-        <div className="max-w-3xl mx-auto px-6 py-24 text-center">
-          <p className="eyebrow">A sanctuary in Silicon Valley</p>
-          <h2 className="font-display text-3xl sm:text-4xl text-bark mt-4 leading-tight">
-            We believe a great massage doesn&apos;t just relax — it heals.
-          </h2>
-          <p className="mt-6 text-bark-light text-lg leading-relaxed">
-            Nestled in San Jose, Jane&apos;s Therapy offers a quiet refuge from the
-            pace of daily life. Each session is tailored to your body and your
-            goals, blending clinical technique with genuine, unhurried care.
-          </p>
-          <div className="mt-9 flex flex-col sm:flex-row gap-4 justify-center">
+    <div className={`${styles.home} botanical-home`}>
+      <div className={styles.banner}>{campaign.banner}</div>
+      <section className={styles.hero} aria-labelledby="home-title">
+        <div className={styles.heroCopy}>
+          <p className={styles.eyebrow}>Massage Therapy · San Jose, CA</p>
+          {campaign.year && <div className={styles.yearLabel}><span>{campaign.year}</span></div>}
+          <h1 id="home-title" className={styles.title}>
+            <span>{campaign.headline}</span>
+            <span>A gentler you.</span>
+          </h1>
+          <p className={styles.heroDescription}>{campaign.description}</p>
+          <div className={styles.actions}>
             <Link href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
               Book an Appointment
             </Link>
-            <Link href={GIFT_URL} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-              Send a Gift Card
-            </Link>
+            <Link href="/services" className={styles.textLink}>View Services <span aria-hidden="true">→</span></Link>
           </div>
+        </div>
+        <div className={styles.heroImage}>
+          <Image src="/botanical-spa.webp" alt="Ivory towels, olive branches and smooth massage stones in soft morning light"
+            fill sizes="(max-width: 767px) 100vw, (max-width: 1280px) 52vw, 650px" className={styles.photo} preload />
+          {campaign.year && <span className={styles.imageYear} aria-hidden="true">{campaign.year}</span>}
+        </div>
+      </section>
+      <div className={styles.trustStrip}>
+        <span>One-on-one with Jane</span><span>In studio or at your door</span><span>San Jose &amp; Bay Area</span>
+      </div>
+
+      <section className={styles.modes} aria-labelledby="care-heading">
+        <h2 id="care-heading" className={styles.sectionTitle}>Care that meets you where you are.</h2>
+        <div className={styles.modeGrid}>
+          {modes.map((mode) => (
+            <article key={mode.key} className={styles.modeCard}>
+              <div className={styles.modeHeading}>
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  {mode.key === "studio" ? <><rect x="5" y="18" width="38" height="12" rx="4"/><path d="M9 30v12m30-12v12M5 25h38M30 18v-5h9v5"/></>
+                    : mode.key === "mobile" ? <><path d="m8 20 5-9h22l5 9M6 21h36v16H6zM12 37v4m24-4v4M10 28h5m18 0h5M16 11v-3h16v3"/></>
+                    : <><path d="M24 41C9 39 5 30 5 22c9 0 15 5 19 12 4-7 10-12 19-12 0 8-4 17-19 19Z"/><path d="M24 34c-10-9-8-19 0-29 8 10 10 20 0 29Z"/></>}
+                </svg>
+                <h3>{mode.key === "studio" ? "In Studio" : mode.key === "mobile" ? "Mobile Massage" : "Wellness Events"}</h3>
+              </div>
+              <p>{mode.description}</p>
+              <details className={styles.modeDetails}>
+                <summary>{mode.key === "mobile" ? "Service areas & travel fee" : "Visit details"}</summary>
+                <p>{mode.meta}</p>
+                {mode.areas && <p>{mode.areas.join(" · ")}</p>}
+                {mode.highlights && <p>{mode.highlights.join(" · ")}</p>}
+                {mode.note && <p>{mode.note}</p>}
+              </details>
+              <Link href={mode.key === "event" ? "/contact" : bookingUrl}
+                {...(mode.key !== "event" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className={styles.modeLink}>
+                {mode.key === "event" ? "Plan an event" : mode.key === "mobile" ? "Book a mobile visit" : "Book a studio visit"} <span aria-hidden="true">→</span>
+              </Link>
+            </article>
+          ))}
         </div>
       </section>
 
-      {/* Studio or Mobile */}
-      <section className="max-w-6xl mx-auto px-6 py-24">
-        <ServiceModes />
+      <section className={styles.gift} aria-labelledby="gift-heading">
+        <svg className={styles.giftLeaf} viewBox="0 0 180 240" fill="none" aria-hidden="true">
+          <path d="M5 240C55 165 90 100 150 5" stroke="currentColor" strokeWidth="2"/>
+          <g fill="currentColor"><ellipse cx="53" cy="183" rx="12" ry="40" transform="rotate(-55 53 183)"/><ellipse cx="88" cy="144" rx="11" ry="36" transform="rotate(35 88 144)"/><ellipse cx="92" cy="100" rx="12" ry="40" transform="rotate(-52 92 100)"/><ellipse cx="127" cy="62" rx="10" ry="34" transform="rotate(32 127 62)"/><ellipse cx="140" cy="24" rx="8" ry="28" transform="rotate(30 140 24)"/></g>
+        </svg>
+        <div className={styles.giftCopy}>
+          <h2 id="gift-heading">Give a little calm.</h2>
+          <p>A thoughtful way to share rest, relaxation, and care.</p>
+          <Link href={GIFT_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">Send a Gift Card</Link>
+        </div>
+      </section>
+
+      {announcement && <aside className={styles.announcement} aria-label="Studio announcement">{announcement}</aside>}
+
+      <section className={styles.intro}>
+        <div>
+          <p className={styles.eyebrow}>A sanctuary in Silicon Valley</p>
+          <h2>Medical massage in San Jose, made personal.</h2>
+          <p>Deep tissue, Swedish, lymphatic drainage, and Traditional Chinese Medicine bodywork — one-on-one with Jane, in her studio or at your door. Each session is tailored to your body and your goals.</p>
+        </div>
+        <div className={styles.conditions}>
+          <h3>Here to help with</h3>
+          <ul>{conditions.map((condition) => <li key={condition}>{condition}</li>)}</ul>
+        </div>
       </section>
 
       {/* Why clients choose Jane */}
       <section className="bg-brand-light">
-        <div className="max-w-6xl mx-auto px-6 py-24">
+        <div className="max-w-6xl mx-auto px-6 py-16 sm:py-20">
           <div className="text-center mb-14">
             <p className="eyebrow">Why clients choose Jane</p>
             <h2 className="font-display text-3xl sm:text-4xl text-bark mt-3">
@@ -160,7 +157,7 @@ export default async function HomePage() {
       </section>
 
       {/* Services preview */}
-      <section className="max-w-6xl mx-auto px-6 py-24">
+      <section className="max-w-6xl mx-auto px-6 py-16 sm:py-20">
         <div className="text-center mb-14">
           <p className="eyebrow">Treatments</p>
           <h2 className="font-display text-3xl sm:text-4xl text-bark mt-3 mb-4">
@@ -217,7 +214,7 @@ export default async function HomePage() {
 
       {/* Reviews — anchor target for /#reviews links */}
       <section id="reviews" className="bg-brand-light scroll-mt-16">
-        <div className="max-w-6xl mx-auto px-6 py-24">
+        <div className="max-w-6xl mx-auto px-6 py-16 sm:py-20">
           <div className="text-center mb-14">
             <p className="eyebrow">In their words</p>
             <h2 className="font-display text-3xl sm:text-4xl text-bark mt-3">
@@ -229,7 +226,7 @@ export default async function HomePage() {
       </section>
 
       {/* Contact */}
-      <section className="max-w-3xl mx-auto px-6 py-24 text-center">
+      <section className="max-w-3xl mx-auto px-6 py-16 sm:py-20 text-center">
         <p className="eyebrow">Get in touch</p>
         <h2 className="font-display text-3xl sm:text-4xl text-bark mt-3 mb-6">
           Questions? Jane responds to texts.
@@ -243,6 +240,6 @@ export default async function HomePage() {
           </a>
         </div>
       </section>
-    </>
+    </div>
   );
 }
